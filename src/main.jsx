@@ -10,6 +10,7 @@ import CoffeeDetails from "./Components/CoffeeDetails";
 import Registration from "./Components/Registration";
 import Login from "./Components/login";
 import AuthProvider from "./Contexts/AuthProvider";
+import Users from "./Components/Users";
 
 const router = createBrowserRouter([
   {
@@ -44,6 +45,11 @@ const router = createBrowserRouter([
       {
         path: 'login',
         element: <Login></Login>
+      },
+      {
+        path: 'users',
+        loader: () => fetch('http://localhost:3000/users'),
+        element: <Users></Users>
       }
     ],
   },
